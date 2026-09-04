@@ -1,12 +1,14 @@
 # 🧟 Pixel Survivors
 
-Ein Pixel-Art Zombie-Survival-Spiel für den Browser. **Eine einzige HTML-Datei**, keine
-Abhängigkeiten, kein Build — funktioniert offline und auf dem iPad genauso wie am Desktop.
+Ein Pixel-Art Zombie-Survival-Spiel für den Browser. Keine Abhängigkeiten, kein
+Build-Schritt nötig — funktioniert offline und auf dem iPad genauso wie am Desktop.
 
 ## Spielen
 
 - **Online:** https://jxliendev.github.io/Pixel-Survivor/
-- **Lokal:** `index.html` herunterladen und im Browser öffnen.
+- **Lokal:** Repo klonen und `index.html` im Browser öffnen.
+- **Als Einzeldatei:** `node build.js` erzeugt `dist/pixel-survivors.html` — eine
+  eigenständige HTML-Datei mit allem darin, zum Weitergeben oder Einbetten.
 
 ## Steuerung
 
@@ -55,15 +57,48 @@ zeigt die fertigen Endwerte, bevor du dich entscheidest.
 
 Der Spielstand wird automatisch im `localStorage` des Browsers gesichert.
 
-## Technik
+## Aufbau
 
-Alles steckt in `index.html`:
+```
+index.html   Markup
+style.css    Oberfläche — HUD, Overlays, Shop
+game.js      Spiellogik, Rendering, Audio
+build.js     baut daraus dist/pixel-survivors.html (Einzeldatei)
+```
 
-- Canvas-Rendering mit `image-rendering: pixelated`, Kamera mit Off-Screen-Culling
+Technisch:
+
+- Canvas-Rendering mit doppelter interner Auflösung (`SS = 2`) — die Spiellogik rechnet
+  in Weltpixeln, gezeichnet wird mit doppelter Pixeldichte. Ergibt scharfe Kanten und
+  saubere Schrift auf Retina-Displays, ohne den Pixel-Look zu verlieren.
+- Kamera folgt gedämpft, alles außerhalb des Sichtfelds wird übersprungen
 - Sprites werden zur Laufzeit aus ASCII-Mustern und Farbpaletten auf Canvas gebacken
+- Die Karte wird pro Runde neu generiert: Biome, Wege, Krater, Gräber, Bewuchs, Körnung
 - Sound komplett prozedural über die Web Audio API — keine Audiodateien
-- Steuerung über Pointer Events mit mehreren Sicherheitsnetzen gegen hängende Eingaben
+- Steuerung über Pointer Events mit mehreren Sicherheitsnetzen: ein neuer Finger
+  übernimmt immer, und ein Wachhund erkennt verlorene Eingaben (iOS-Gesten,
+  App-Wechsel), damit die Figur nie unkontrolliert weiterläuft
 - Autosave im `localStorage`
+
+## Balancing
+
+Die Waffen liegen bewusst in engen DPS-Bändern je Seltenheit, damit die Wahl vom
+Spielstil abhängt und nicht von einer offensichtlich besten Waffe:
+
+| Seltenheit | Ø DPS | Spanne |
+|---|---|---|
+| Gewöhnlich | 26 | 23 – 30 |
+| Selten | 50 | 28 – 63 |
+| Episch | 83 | 69 – 104 |
+| Legendär | 138 | 89 – 173 |
+
+Waffen am unteren Rand ihres Bandes gleichen das über Reichweite, Durchschlag oder
+Flächenschaden aus — die Railgun etwa trifft mit unendlichem Durchschlag eine ganze
+Reihe, die Singularität zieht Gegner zusammen.
+
+Die Gegner werden über die Wellen hinweg mehr statt nur zäher: die Lebenspunkte
+wachsen flacher als früher, dafür steigen Anzahl, Typenvielfalt und Elite-Anteil.
+Eine Welle dauert dadurch quer durch den Lauf etwa 10–35 Sekunden.
 
 ## Lizenz
 
