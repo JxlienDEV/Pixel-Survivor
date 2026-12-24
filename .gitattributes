@@ -1,0 +1,3 @@
+# Use LF everywhere, so the build output is the same on Windows and Linux.
+* text=auto eol=lf
+*.png binary
