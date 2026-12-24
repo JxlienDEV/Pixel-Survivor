@@ -21,7 +21,7 @@ The interface of the game is in German, and so are the comments in the game code
 - 11 upgrades for single values and 8 talents with special effects
 - Works with mouse, touch and keyboard
 - Saves the game in the browser
-- No dependencies, no image files and no audio files
+- No dependencies, and the game loads no image or audio files
 
 ## Controls
 
