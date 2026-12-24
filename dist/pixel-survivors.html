@@ -1442,6 +1442,8 @@ window.addEventListener("keydown", (e)=>{
   if (e.key === " " || e.key.startsWith("Arrow")) e.preventDefault();
 });
 window.addEventListener("keyup", (e)=>{ keys[e.key.toLowerCase()] = false; });
+// A key released in another window sends no keyup here, so the player would keep walking.
+window.addEventListener("blur", ()=>{ for (const key in keys) keys[key] = false; });
 function keyboardVector(){
   let x=0,y=0;
   if (keys["a"]||keys["arrowleft"]) x-=1;

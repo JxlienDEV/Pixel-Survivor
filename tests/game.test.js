@@ -114,3 +114,16 @@ test('a chain reaction can kill many enemies in one frame', () => {
   playFrames(1);
   assert.ok(api.zombies.length < 9);
 });
+
+test('the player stops when the window loses focus', () => {
+  const { api, window, playFrames } = startGame();
+  const start = api.player.y;
+  window.send('keydown', { key: 'w', preventDefault() {} });
+  playFrames(10);
+  const moved = api.player.y;
+  assert.ok(moved < start);
+  // The browser does not report the release of a key in another window.
+  window.send('blur');
+  playFrames(10);
+  assert.equal(api.player.y, moved);
+});
