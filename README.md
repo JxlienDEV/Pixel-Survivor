@@ -42,7 +42,7 @@ Weapons fire on their own at the nearest enemy in range.
 
 From wave 6 on, some enemies are elites. They have 2.4 times the health, drop three times the coins and stand in a golden ring. Bosses get faster and attack more often when their health falls below 38 percent.
 
-The game is saved during a run and after every purchase. A save is deleted when you lose, only the best wave is kept.
+The game is saved during a run and after every purchase. After a reload the current wave starts again, even if you were already in the shop. Level rewards that you have not taken or sold yet are lost. A save is deleted when you lose, only the best wave is kept.
 
 ## Run it locally
 
@@ -72,7 +72,7 @@ npm run build
 - **Graphics:** The figures are stored as text patterns in `game.js`, one letter per pixel. At the start they are drawn once and then reused. The map is generated anew for every run.
 - **Sound:** All sounds and the music are generated with the Web Audio API.
 - **Fusion:** Every fusion adds 45 percent of the base value to the damage and the bonuses of an item. Drawbacks stay the same. An item can be fused up to +4.
-- **Saves:** The game is stored as JSON in the `localStorage` of the browser. Broken or outdated saves are ignored.
+- **Saves:** The game is stored as JSON in the `localStorage` of the browser. A save that cannot be read or comes from an older version is ignored.
 
 ## Tests
 
@@ -80,7 +80,7 @@ npm run build
 npm test
 ```
 
-The tests load `game.js` in Node.js with small stand-ins for the browser features. They also check that the file in `dist/` is up to date. GitHub Actions runs them on every push and pull request.
+The tests load `game.js` in Node.js with small stand-ins for the browser features. They also check that the file in `dist/` is up to date. GitHub Actions runs them on every push to `main` and on every pull request.
 
 ## License
 
