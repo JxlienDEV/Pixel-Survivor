@@ -97,3 +97,20 @@ test('losing deletes the save and keeps the best wave', () => {
   assert.ok(!storage.has(SAVE_KEY));
   assert.equal(storage.get(BEST_KEY), '6');
 });
+
+test('a chain reaction can kill many enemies in one frame', () => {
+  const { api, playFrames } = startGame();
+  api.godMode();
+  api.run.upgrades.chainReaction = 3;
+  api.spawn('walker', 10);
+  for (const zombie of api.zombies) {
+    zombie.x = api.player.x + 300;
+    zombie.y = api.player.y;
+    zombie.spawnT = 0;
+    zombie.hp = 1;
+  }
+  // The last enemy burns to death first, and its explosion kills others.
+  api.zombies[9].burn = { dps: 100, t: 1, tick: 0 };
+  playFrames(1);
+  assert.ok(api.zombies.length < 9);
+});

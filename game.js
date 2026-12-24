@@ -1753,6 +1753,8 @@ function updateBossAI(z, dt){
 function updateZombies(dt){
   for (let i=zombies.length-1;i>=0;i--){
     const z = zombies[i];
+    // One death can kill others through an explosion, so the list may already be shorter.
+    if (!z) continue;
     if (z.spawnT > 0){ z.spawnT -= dt; continue; }
 
     if (z.burn){
