@@ -3047,6 +3047,9 @@ window.__ps = {
   spawn(type, n){ for (let i=0;i<(n||1);i++) spawnZombie(type); },
   boss(i){ spawnBoss(i||0); },
   godMode(){ player.invuln = 99999; },
+  // Tables and calculations for the unit tests in tests/
+  rules: { ITEM_LIST, SLOT_CAPS, RARITY_NAMES, STAT_INFO, WEAPON_SFX, UPGRADES, TALENTS, Z_TYPES, BOSSES, MAX_FUSE,
+           fuseMul, weaponStats, itemMods, upgradeCost, talentCost, xpForLevel, waveConfig, fusablePairs, fuseItems },
 };
 
 buildSprites();
