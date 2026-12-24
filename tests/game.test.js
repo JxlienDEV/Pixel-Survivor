@@ -80,7 +80,9 @@ test('a saved game is the same after a page reload', () => {
 });
 
 test('a broken or outdated save starts a new game', () => {
-  for (const save of ['not json', 'null', '{"v":2,"wave":9}', '{"v":3}']) {
+  const saves = ['not json', 'null', '{"v":2,"wave":9}', '{"v":3}',
+    '{"v":3,"wave":5,"items":{}}', '{"v":3,"wave":5,"items":[null]}'];
+  for (const save of saves) {
     const { run } = startGame(new Map([[SAVE_KEY, save]])).api;
     assert.equal(run.wave, 1, save);
   }

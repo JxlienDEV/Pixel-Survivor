@@ -1319,6 +1319,8 @@ function loadSave(){
     if (!raw) return null;
     const d = JSON.parse(raw);
     if (!d || d.v !== 3 || typeof d.wave !== "number") return null;
+    // Damaged items throw an error here, so the menu and the start treat the save as missing.
+    runFromSave(d);
     return d;
   }catch(e){ return null; }
 }
